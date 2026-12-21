@@ -1,0 +1,421 @@
+{
+  "curso": [
+    {
+      "unit": 3,
+      "name": "C++ para el tablero",
+      "lessons": [
+        {
+          "id": "curso-12",
+          "title": "Clases: un motor con sus funciones"
+        },
+        {
+          "id": "curso-13",
+          "title": "Arreglos de objetos: cuatro cintas"
+        },
+        {
+          "id": "curso-14",
+          "title": "Temporizadores y flancos como clases"
+        },
+        {
+          "id": "curso-15",
+          "title": "Modos de operación: manual y automático"
+        },
+        {
+          "id": "curso-16",
+          "title": "El programa en pestañas"
+        },
+        {
+          "id": "curso-17",
+          "title": "Mensajes para el operador: un horómetro"
+        },
+        {
+          "id": "curso-18",
+          "title": "Encuentra el error: depurar un programa"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "name": "El equipo por dentro",
+      "lessons": [
+        {
+          "id": "curso-19",
+          "title": "La botonera del frente: ajustar sin la PC"
+        },
+        {
+          "id": "curso-20",
+          "title": "El buzzer: avisos que se oyen"
+        },
+        {
+          "id": "curso-21",
+          "title": "El reloj: encender por horario"
+        },
+        {
+          "id": "curso-22",
+          "title": "La FRAM: un contador que sobrevive a un corte"
+        },
+        {
+          "id": "curso-23",
+          "title": "La microSD: un registro con fecha y hora"
+        },
+        {
+          "id": "curso-24",
+          "title": "El escaneo de E/S: las 8 entradas de una vez"
+        },
+        {
+          "id": "curso-25",
+          "title": "Proyecto: un contador de lotes con todo el equipo"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "name": "Pantalla y HMI",
+      "lessons": [
+        {
+          "id": "curso-26",
+          "title": "La pantalla: el estado de la máquina a la vista"
+        },
+        {
+          "id": "curso-27",
+          "title": "Campos HMI: el tanque en la pantalla"
+        },
+        {
+          "id": "curso-28",
+          "title": "Páginas: la botonera recorre la pantalla"
+        },
+        {
+          "id": "curso-29",
+          "title": "Ajustar parámetros desde el frente"
+        },
+        {
+          "id": "curso-30",
+          "title": "Alarmas en pantalla"
+        },
+        {
+          "id": "curso-31",
+          "title": "Tendencias: el ritmo de la cinta en una gráfica"
+        },
+        {
+          "id": "curso-32",
+          "title": "Proyecto: la HMI de una cinta de lotes"
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "name": "RS-485 y Modbus RTU",
+      "lessons": [
+        {
+          "id": "curso-33",
+          "title": "El bus RS-485: leer un controlador de temperatura"
+        },
+        {
+          "id": "curso-34",
+          "title": "Escribir un registro: la consigna del horno"
+        },
+        {
+          "id": "curso-35",
+          "title": "El módulo de E/S remotas: 8 entradas y 8 salidas más"
+        },
+        {
+          "id": "curso-36",
+          "title": "Un variador por Modbus: marcha y velocidad"
+        },
+        {
+          "id": "curso-37",
+          "title": "Varios equipos en el bus: un horno con ventilación"
+        },
+        {
+          "id": "curso-38",
+          "title": "Tiempos y errores: cuando un equipo no responde"
+        },
+        {
+          "id": "curso-39",
+          "title": "Proyecto: el extractor de un horno, todo por Modbus"
+        }
+      ]
+    },
+    {
+      "unit": 7,
+      "name": "Analógicas y control",
+      "lessons": [
+        {
+          "id": "curso-40",
+          "title": "Un transmisor: de un número a una presión"
+        },
+        {
+          "id": "curso-41",
+          "title": "Control on-off: el hidroneumático"
+        },
+        {
+          "id": "curso-42",
+          "title": "Rampas: llegar a la velocidad de a poco"
+        },
+        {
+          "id": "curso-43",
+          "title": "Control proporcional: presión constante"
+        },
+        {
+          "id": "curso-44",
+          "title": "Control PI: sin error de régimen"
+        },
+        {
+          "id": "curso-45",
+          "title": "Proyecto: presión constante en un edificio"
+        }
+      ]
+    },
+    {
+      "unit": 8,
+      "name": "Ethernet y Modbus TCP",
+      "lessons": [
+        {
+          "id": "curso-46",
+          "title": "La red del tablero: dirección IP fija"
+        },
+        {
+          "id": "curso-47",
+          "title": "El JWPLC servidor Modbus TCP: la PC mira y manda"
+        },
+        {
+          "id": "curso-48",
+          "title": "E/S remotas por Ethernet: el JWPLC cliente Modbus TCP"
+        },
+        {
+          "id": "curso-49",
+          "title": "El panel web: la banda en el celular"
+        },
+        {
+          "id": "curso-50",
+          "title": "Consignas desde el celular"
+        },
+        {
+          "id": "curso-51",
+          "title": "Alarmas y tendencia en el panel web"
+        }
+      ]
+    },
+    {
+      "unit": 9,
+      "name": "Oficio industrial",
+      "lessons": [
+        {
+          "id": "curso-52",
+          "title": "Parada de emergencia y rearme"
+        },
+        {
+          "id": "curso-53",
+          "title": "Diagnóstico: ¿el contactor hizo caso?"
+        },
+        {
+          "id": "curso-54",
+          "title": "Horómetro: el tiempo de marcha que no se pierde"
+        },
+        {
+          "id": "curso-55",
+          "title": "Recetas: una máquina, varios productos"
+        },
+        {
+          "id": "curso-56",
+          "title": "Primera falla: ¿qué pasó primero?"
+        },
+        {
+          "id": "curso-57",
+          "title": "Proyecto: el tablero de una bomba de pozo"
+        }
+      ]
+    },
+    {
+      "unit": 10,
+      "name": "Conectividad e IoT",
+      "lessons": [
+        {
+          "id": "curso-58",
+          "title": "Cable o WiFi: una sola red para todo"
+        },
+        {
+          "id": "curso-59",
+          "title": "La hora de internet: horario punta sin poner en hora"
+        },
+        {
+          "id": "curso-60",
+          "title": "Un nombre en la red: pozo1.local"
+        },
+        {
+          "id": "curso-61",
+          "title": "MQTT: la bomba en el sistema de la planta"
+        },
+        {
+          "id": "curso-62",
+          "title": "Avisos por HTTP: el térmico avisa solo"
+        },
+        {
+          "id": "curso-63",
+          "title": "Proyecto: el pozo en JW Cloud"
+        }
+      ]
+    }
+  ],
+  "iec": [
+    {
+      "unit": 1,
+      "name": "Contactos y lógica",
+      "lessons": [
+        {
+          "id": "iec-01",
+          "title": "Contactos y bobinas"
+        },
+        {
+          "id": "iec-02",
+          "title": "Lógica Y, O, NO"
+        },
+        {
+          "id": "iec-03",
+          "title": "Enclavamiento: marcha y parada"
+        },
+        {
+          "id": "iec-04",
+          "title": "Set y reset"
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "name": "Tiempo y conteo",
+      "lessons": [
+        {
+          "id": "iec-05",
+          "title": "Temporizadores TON y TOF"
+        },
+        {
+          "id": "iec-06",
+          "title": "Flancos: un pulsador que enciende y apaga"
+        },
+        {
+          "id": "iec-07",
+          "title": "Contadores"
+        },
+        {
+          "id": "iec-08",
+          "title": "Intermitencia con dos temporizadores"
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "name": "Secuencias",
+      "lessons": [
+        {
+          "id": "iec-09",
+          "title": "Etapas: un semáforo"
+        },
+        {
+          "id": "iec-10",
+          "title": "Etapa numerada: CASE, comparar y MOVE"
+        },
+        {
+          "id": "iec-11",
+          "title": "Bloque de función propio: un motor"
+        },
+        {
+          "id": "iec-12",
+          "title": "Proyecto: un portón automático"
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "name": "Comparar y calcular",
+      "lessons": [
+        {
+          "id": "iec-13",
+          "title": "Comparar números: GE, LT y EQ"
+        },
+        {
+          "id": "iec-14",
+          "title": "Sumar y restar: un estacionamiento"
+        },
+        {
+          "id": "iec-15",
+          "title": "Contar el tiempo: un horómetro con mantenimiento"
+        },
+        {
+          "id": "iec-16",
+          "title": "Proyecto: lotes y turno en una cinta"
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "name": "Comunicaciones",
+      "lessons": [
+        {
+          "id": "iec-17",
+          "title": "Servidor Modbus TCP: la PC mira y manda"
+        },
+        {
+          "id": "iec-18",
+          "title": "Pulsadores remotos: la PC pide y el programa acusa"
+        }
+      ]
+    }
+  ],
+  "retos": [
+    {
+      "id": "06-estrella-triangulo",
+      "title": "Arranque estrella-triángulo"
+    },
+    {
+      "id": "07-cinta-contador",
+      "title": "Cinta transportadora con contador de lote"
+    },
+    {
+      "id": "08-alarma",
+      "title": "Alarma con reconocimiento"
+    },
+    {
+      "id": "09-tolva-nivel",
+      "title": "Nivel de una tolva con descarga por gravedad"
+    },
+    {
+      "id": "10-secuencia-neumatica",
+      "title": "Secuencia electroneumática de 4 cilindros"
+    },
+    {
+      "id": "11-paletizado-robot",
+      "title": "Paletizado con robot KUKA"
+    },
+    {
+      "id": "12-cisterna-tanque-elevado",
+      "title": "Cisterna y tanque elevado con dos bombas alternadas"
+    },
+    {
+      "id": "13-cinta-a-b",
+      "title": "Cinta de A a B con marcha y parada"
+    },
+    {
+      "id": "14-tanque-tiempos",
+      "title": "Llenado y vaciado de un tanque por tiempos"
+    },
+    {
+      "id": "15-montacargas-dos-pisos",
+      "title": "Montacargas de dos pisos"
+    },
+    {
+      "id": "16-pulmon-con-tope",
+      "title": "Pulmón con tope: separar las piezas"
+    }
+  ],
+  "arquitecturas": [],
+  "laboratorio": [
+    {
+      "id": "01-tablero-mando",
+      "title": "Laboratorio · Tablero de mando"
+    },
+    {
+      "id": "02-electroneumatico",
+      "title": "Laboratorio · Banco electroneumático A-B-C-D"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://jw-control.github.io/jwplc-sim/schema/jwsim-1.json",
+  "format": "jwsim",
+  "version": 1,
+  "name": "Llenado de tanque por niveles",
+  "board": {
+    "id": "jwplcbasic",
+    "package": {
+      "minRef": "v2.1.0-alpha.13"
+    }
+  },
+  "program": {
+    "kind": "arduino",
+    "sketch": "./sketch/bomba_niveles/bomba_niveles.ino"
+  },
+  "exercise": {
+    "level": 2,
+    "statement": "./ENUNCIADO.md",
+    "rubric": "./rubrica.json",
+    "solution": "./solucion/bomba_niveles",
+    "brief": {
+      "goal": "Mantener un tanque entre dos niveles: la bomba arranca bajo B1 y para en B2.",
+      "steps": [
+        "Arranca la bomba cuando el agua baje de B1.",
+        "Mantenla hasta llegar a B2 (histéresis).",
+        "Con el tanque lleno vaciándose, no arranques hasta bajar de B1.",
+        "H1 encendido con el agua bajo B1."
+      ],
+      "teaches": "Histéresis entre dos sensores.",
+      "uses": [
+        "I0_0 · B1, interruptor de nivel bajo: Cerrado: hay agua a la altura de B1",
+        "I0_1 · B2, interruptor de nivel alto: Cerrado: tanque lleno",
+        "Q0_0 · KM1, contactor: Bomba M1 (230 VAC)",
+        "Q0_1 · H1, piloto rojo: Tanque bajo"
+      ]
+    }
+  },
+  "simulation": {
+    "seed": 1,
+    "realtimeFactor": 1
+  },
+  "scene": {
+    "devices": [
+      {
+        "id": "plc",
+        "type": "jwsim/jwplc-basic",
+        "x": 640,
+        "y": 480
+      },
+      {
+        "id": "PS1",
+        "type": "jwsim/power-24vdc",
+        "params": {
+          "model": "MDR-20"
+        },
+        "x": 440,
+        "y": 0
+      },
+      {
+        "id": "B1",
+        "type": "jwsim/limit-switch",
+        "x": 780,
+        "y": 120
+      },
+      {
+        "id": "B2",
+        "type": "jwsim/limit-switch",
+        "x": 940,
+        "y": 120
+      },
+      {
+        "id": "KM1",
+        "type": "jwsim/contactor",
+        "x": 640,
+        "y": 1180
+      },
+      {
+        "id": "H1",
+        "type": "jwsim/lamp",
+        "params": {
+          "color": "rojo",
+          "label": "Tanque bajo"
+        },
+        "x": 920,
+        "y": 1180
+      },
+      {
+        "id": "L1",
+        "type": "jwsim/power-230vac",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "Q1",
+        "type": "jwsim/breaker",
+        "params": {
+          "poles": "2P",
+          "In": "6",
+          "curve": "C"
+        },
+        "x": 220,
+        "y": 0
+      },
+      {
+        "id": "M1",
+        "type": "jwsim/motor",
+        "x": 660,
+        "y": 1660
+      },
+      {
+        "id": "X1",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "gris",
+          "seccion": "2.5"
+        },
+        "x": 0,
+        "y": 2060
+      },
+      {
+        "id": "X2",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "azul",
+          "seccion": "2.5"
+        },
+        "x": 240,
+        "y": 2060
+      }
+    ],
+    "wiring": [
+      {
+        "from": "X1.1B",
+        "to": "plc.24VDC",
+        "color": "azul"
+      },
+      {
+        "from": "X2.1B",
+        "to": "plc.M0",
+        "color": "azul"
+      },
+      {
+        "from": "X2.2A",
+        "to": "plc.M1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2A",
+        "to": "B1.13",
+        "color": "azul"
+      },
+      {
+        "from": "B1.14",
+        "to": "plc.I0_0",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2B",
+        "to": "B2.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "B2.14",
+        "to": "plc.I0_1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.3A",
+        "to": "plc.Q0_0.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_0.2",
+        "to": "KM1.A1",
+        "color": "azul"
+      },
+      {
+        "from": "KM1.A2",
+        "to": "X2.2B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "X1.3B",
+        "to": "plc.Q0_1.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_1.2",
+        "to": "H1.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H1.X2",
+        "to": "X2.3A",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "L1.L",
+        "to": "KM1.1",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "KM1.2",
+        "to": "M1.U1",
+        "color": "negro"
+      },
+      {
+        "from": "M1.U2",
+        "to": "L1.N",
+        "ref": true,
+        "color": "celeste"
+      },
+      {
+        "from": "L1.L",
+        "to": "Q1.1",
+        "color": "negro"
+      },
+      {
+        "from": "L1.N",
+        "to": "Q1.3",
+        "color": "celeste"
+      },
+      {
+        "from": "Q1.2",
+        "to": "PS1.L",
+        "color": "rojo"
+      },
+      {
+        "from": "Q1.4",
+        "to": "PS1.N",
+        "color": "celeste"
+      },
+      {
+        "from": "PS1.+V1",
+        "to": "X1.1A",
+        "color": "azul"
+      },
+      {
+        "from": "PS1.-V1",
+        "to": "X2.1A",
+        "color": "azul"
+      }
+    ]
+  }
+}

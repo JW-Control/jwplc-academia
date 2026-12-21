@@ -1,0 +1,428 @@
+{
+  "$schema": "https://jw-control.github.io/jwplc-sim/schema/jwsim-1.json",
+  "format": "jwsim",
+  "version": 1,
+  "name": "Portón automático",
+  "board": {
+    "id": "jwplcbasic",
+    "package": {
+      "minRef": "v2.1.0-alpha.13"
+    }
+  },
+  "program": {
+    "kind": "arduino",
+    "sketch": "./sketch/puerta/puerta.ino"
+  },
+  "exercise": {
+    "level": 2,
+    "statement": "./ENUNCIADO.md",
+    "rubric": "./rubrica.json",
+    "solution": "./solucion/puerta",
+    "brief": {
+      "goal": "Un portón que abre y cierra hasta sus finales de carrera y vuelve a abrir si detecta un obstáculo.",
+      "steps": [
+        "S1 abre hasta B1; S2 cierra hasta B2; cada final detiene el motor.",
+        "S0 detiene el portón donde esté.",
+        "Si B3 detecta un obstáculo al cerrar, para y vuelve a abrir.",
+        "Nunca KM1 y KM2 a la vez; baliza H1 mientras se mueve."
+      ],
+      "teaches": "Máquina de estados, finales de carrera y sensor de seguridad.",
+      "uses": [
+        "I0_0 · S1, pulsador NA: Abrir",
+        "I0_1 · S2, pulsador NA: Cerrar",
+        "I0_2 · S0, pulsador NC: Parada (1 = sin pulsar)",
+        "I0_3 · B1, final de carrera NA: Portón abierto",
+        "I0_4 · B2, final de carrera NA: Portón cerrado",
+        "I0_5 · B3, sensor fotoeléctrico: Obstáculo en el paso",
+        "Q0_0 · KM1, contactor: Motor: abrir",
+        "Q0_1 · KM2, contactor: Motor: cerrar",
+        "Q0_2 · H1, piloto amarillo: Baliza de movimiento"
+      ]
+    }
+  },
+  "simulation": {
+    "seed": 1,
+    "realtimeFactor": 1
+  },
+  "scene": {
+    "devices": [
+      {
+        "id": "plc",
+        "type": "jwsim/jwplc-basic",
+        "x": 200,
+        "y": 360
+      },
+      {
+        "id": "PS1",
+        "type": "jwsim/power-24vdc",
+        "params": {
+          "model": "MDR-20"
+        },
+        "x": 0,
+        "y": 360
+      },
+      {
+        "id": "S1",
+        "type": "jwsim/pushbutton-no",
+        "params": {
+          "label": "Abrir",
+          "color": "verde"
+        },
+        "x": 200,
+        "y": 0
+      },
+      {
+        "id": "S2",
+        "type": "jwsim/pushbutton-no",
+        "params": {
+          "label": "Cerrar",
+          "color": "verde"
+        },
+        "x": 400,
+        "y": 0
+      },
+      {
+        "id": "S0",
+        "type": "jwsim/pushbutton-nc",
+        "params": {
+          "label": "Parada",
+          "color": "rojo"
+        },
+        "x": 600,
+        "y": 0
+      },
+      {
+        "id": "B1",
+        "type": "jwsim/limit-switch",
+        "x": 800,
+        "y": 0
+      },
+      {
+        "id": "B2",
+        "type": "jwsim/limit-switch",
+        "x": 960,
+        "y": 0
+      },
+      {
+        "id": "B3",
+        "type": "jwsim/sensor-photoelectric",
+        "x": 1120,
+        "y": 140
+      },
+      {
+        "id": "KM1",
+        "type": "jwsim/contactor",
+        "x": 200,
+        "y": 1060
+      },
+      {
+        "id": "KM2",
+        "type": "jwsim/contactor",
+        "x": 480,
+        "y": 1060
+      },
+      {
+        "id": "H1",
+        "type": "jwsim/lamp",
+        "params": {
+          "color": "amarillo",
+          "label": "Baliza"
+        },
+        "x": 760,
+        "y": 1060
+      },
+      {
+        "id": "M1",
+        "type": "jwsim/motor",
+        "params": {
+          "rating": "24VDC"
+        },
+        "x": 220,
+        "y": 1540
+      },
+      {
+        "id": "X1",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "gris",
+          "seccion": "2.5"
+        },
+        "x": 0,
+        "y": 1940
+      },
+      {
+        "id": "X2",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "gris",
+          "seccion": "2.5"
+        },
+        "x": 240,
+        "y": 1940
+      },
+      {
+        "id": "X3",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "azul",
+          "seccion": "2.5"
+        },
+        "x": 480,
+        "y": 1940
+      },
+      {
+        "id": "X4",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "azul",
+          "seccion": "2.5"
+        },
+        "x": 720,
+        "y": 1940
+      },
+      {
+        "id": "L1",
+        "type": "jwsim/power-230vac",
+        "params": {},
+        "x": -480,
+        "y": 360
+      },
+      {
+        "id": "Q1",
+        "type": "jwsim/breaker",
+        "params": {
+          "poles": "2P",
+          "In": "6",
+          "curve": "C"
+        },
+        "x": -260,
+        "y": 360
+      }
+    ],
+    "wiring": [
+      {
+        "from": "X1.1B",
+        "to": "plc.24VDC",
+        "color": "azul"
+      },
+      {
+        "from": "X3.1B",
+        "to": "plc.M0",
+        "color": "azul"
+      },
+      {
+        "from": "X3.2A",
+        "to": "plc.M1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2A",
+        "to": "S1.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "S1.14",
+        "to": "plc.I0_0",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2B",
+        "to": "S2.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "S2.14",
+        "to": "plc.I0_1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.3A",
+        "to": "S0.11",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "S0.12",
+        "to": "plc.I0_2",
+        "color": "azul"
+      },
+      {
+        "from": "X1.3B",
+        "to": "B1.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "B1.14",
+        "to": "plc.I0_3",
+        "color": "azul"
+      },
+      {
+        "from": "X1.4A",
+        "to": "B2.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "B2.14",
+        "to": "plc.I0_4",
+        "color": "azul"
+      },
+      {
+        "from": "X2.1B",
+        "to": "B3.BN",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "B3.BU",
+        "to": "X3.2B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "B3.BK",
+        "to": "plc.I0_5",
+        "color": "azul"
+      },
+      {
+        "from": "X2.2A",
+        "to": "plc.Q0_0.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_0.2",
+        "to": "KM1.A1",
+        "color": "azul"
+      },
+      {
+        "from": "KM1.A2",
+        "to": "X3.3A",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "X2.2B",
+        "to": "plc.Q0_1.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_1.2",
+        "to": "KM2.A1",
+        "color": "azul"
+      },
+      {
+        "from": "KM2.A2",
+        "to": "X3.3B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "X2.3A",
+        "to": "plc.Q0_2.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_2.2",
+        "to": "H1.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H1.X2",
+        "to": "X3.4A",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "X2.3B",
+        "to": "KM1.1",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "KM1.2",
+        "to": "M1.U1",
+        "color": "azul"
+      },
+      {
+        "from": "X4.1B",
+        "to": "KM1.3",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "KM1.4",
+        "to": "M1.U2",
+        "color": "azul"
+      },
+      {
+        "from": "X2.4A",
+        "to": "KM2.1",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "KM2.2",
+        "to": "M1.U2",
+        "color": "azul"
+      },
+      {
+        "from": "X4.2A",
+        "to": "KM2.3",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "KM2.4",
+        "to": "M1.U1",
+        "color": "azul"
+      },
+      {
+        "from": "PS1.+V1",
+        "to": "X1.1A",
+        "color": "azul"
+      },
+      {
+        "from": "X1.4B",
+        "to": "X2.1A",
+        "color": "azul"
+      },
+      {
+        "from": "PS1.-V1",
+        "to": "X3.1A",
+        "color": "azul"
+      },
+      {
+        "from": "X3.4B",
+        "to": "X4.1A",
+        "color": "azul"
+      },
+      {
+        "from": "L1.L",
+        "to": "Q1.1",
+        "color": "negro"
+      },
+      {
+        "from": "L1.N",
+        "to": "Q1.3",
+        "color": "celeste"
+      },
+      {
+        "from": "Q1.2",
+        "to": "PS1.L",
+        "color": "rojo"
+      },
+      {
+        "from": "Q1.4",
+        "to": "PS1.N",
+        "color": "celeste"
+      }
+    ]
+  }
+}

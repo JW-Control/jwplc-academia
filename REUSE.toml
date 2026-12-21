@@ -1,0 +1,8 @@
+# Licencias por ruta (REUSE 3.x). Todo el contenido de esta muestra es de JW Control.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 JW Control"
+SPDX-License-Identifier = "MIT"

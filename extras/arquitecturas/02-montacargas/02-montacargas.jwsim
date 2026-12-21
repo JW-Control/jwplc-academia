@@ -1,0 +1,758 @@
+{
+  "$schema": "https://jw-control.github.io/jwplc-sim/schema/jwsim-1.json",
+  "format": "jwsim",
+  "version": 1,
+  "name": "Montacargas de 3 paradas",
+  "board": {
+    "id": "jwplcbasic",
+    "package": {
+      "minRef": "v2.1.0-alpha.13"
+    }
+  },
+  "program": {
+    "kind": "arduino",
+    "sketch": "./sketch/montacargas/montacargas.ino"
+  },
+  "simulation": {
+    "seed": 1,
+    "realtimeFactor": 1
+  },
+  "scene": {
+    "devices": [
+      {
+        "id": "PS1",
+        "type": "jwsim/power-24vdc",
+        "x": 960,
+        "y": 360,
+        "params": {
+          "model": "MDR-20"
+        }
+      },
+      {
+        "id": "plc",
+        "type": "jwsim/jwplc-basic",
+        "x": 1160,
+        "y": 840
+      },
+      {
+        "id": "SQ0",
+        "type": "jwsim/limit-switch",
+        "x": 1160,
+        "y": 480,
+        "params": {
+          "source": "CAB1.altura",
+          "min": -0.02,
+          "max": 0.02
+        }
+      },
+      {
+        "id": "SQ1",
+        "type": "jwsim/limit-switch",
+        "x": 1320,
+        "y": 480,
+        "params": {
+          "source": "CAB1.altura",
+          "min": 2.98,
+          "max": 3.02
+        }
+      },
+      {
+        "id": "SQ2",
+        "type": "jwsim/limit-switch",
+        "x": 1480,
+        "y": 480,
+        "params": {
+          "source": "CAB1.altura",
+          "min": 5.98,
+          "max": 6.02
+        }
+      },
+      {
+        "id": "SB0",
+        "type": "jwsim/pushbutton-no",
+        "x": 1640,
+        "y": 480,
+        "params": {
+          "label": "Llamar PB",
+          "color": "azul"
+        }
+      },
+      {
+        "id": "SB1",
+        "type": "jwsim/pushbutton-no",
+        "x": 1840,
+        "y": 480,
+        "params": {
+          "label": "Llamar P1",
+          "color": "azul"
+        }
+      },
+      {
+        "id": "SB2",
+        "type": "jwsim/pushbutton-no",
+        "x": 2040,
+        "y": 480,
+        "params": {
+          "label": "Llamar P2",
+          "color": "azul"
+        }
+      },
+      {
+        "id": "SP0",
+        "type": "jwsim/limit-switch",
+        "x": 2240,
+        "y": 0,
+        "params": {
+          "model": "compacto",
+          "source": "CAB1.puerta0",
+          "min": 0,
+          "max": 0
+        }
+      },
+      {
+        "id": "SP1",
+        "type": "jwsim/limit-switch",
+        "x": 2240,
+        "y": 240,
+        "params": {
+          "model": "compacto",
+          "source": "CAB1.puerta1",
+          "min": 0,
+          "max": 0
+        }
+      },
+      {
+        "id": "SP2",
+        "type": "jwsim/limit-switch",
+        "x": 2240,
+        "y": 520,
+        "params": {
+          "model": "compacto",
+          "source": "CAB1.puerta2",
+          "min": 0,
+          "max": 0
+        }
+      },
+      {
+        "id": "BW",
+        "type": "jwsim/limit-switch",
+        "x": 2400,
+        "y": 520,
+        "params": {
+          "model": "compacto",
+          "source": "CAB1.sobrecarga",
+          "min": 1,
+          "max": 1
+        }
+      },
+      {
+        "id": "H1",
+        "type": "jwsim/lamp",
+        "x": 1720,
+        "y": 1820,
+        "params": {
+          "color": "amarillo",
+          "label": "En movimiento"
+        }
+      },
+      {
+        "id": "H2",
+        "type": "jwsim/lamp",
+        "x": 1920,
+        "y": 1820,
+        "params": {
+          "color": "rojo",
+          "label": "Falla"
+        }
+      },
+      {
+        "id": "ES",
+        "type": "jwsim/emergency-stop",
+        "x": 960,
+        "y": 1540
+      },
+      {
+        "id": "SQS",
+        "type": "jwsim/limit-switch",
+        "x": 1220,
+        "y": 1540,
+        "params": {
+          "source": "CAB1.altura",
+          "min": 6.15,
+          "max": 99
+        }
+      },
+      {
+        "id": "SQI",
+        "type": "jwsim/limit-switch",
+        "x": 1500,
+        "y": 1540,
+        "params": {
+          "source": "CAB1.altura",
+          "min": -99,
+          "max": -0.15
+        }
+      },
+      {
+        "id": "KM1",
+        "type": "jwsim/contactor",
+        "x": 1160,
+        "y": 1820,
+        "params": {
+          "aux": "01",
+          "coil": "230VAC"
+        }
+      },
+      {
+        "id": "KM2",
+        "type": "jwsim/contactor",
+        "x": 1440,
+        "y": 1820,
+        "params": {
+          "aux": "01",
+          "coil": "230VAC"
+        }
+      },
+      {
+        "id": "R",
+        "type": "jwsim/power-3ph",
+        "x": 0,
+        "y": 360
+      },
+      {
+        "id": "Q1",
+        "type": "jwsim/breaker",
+        "x": 2540,
+        "y": 360,
+        "params": {
+          "poles": "3P",
+          "In": "10",
+          "curve": "C"
+        }
+      },
+      {
+        "id": "Q2",
+        "type": "jwsim/rcd",
+        "x": 300,
+        "y": 360,
+        "params": {
+          "In": "25",
+          "idn": "30"
+        }
+      },
+      {
+        "id": "Q3",
+        "type": "jwsim/breaker",
+        "x": 520,
+        "y": 360,
+        "params": {
+          "poles": "2P",
+          "In": "6",
+          "curve": "C"
+        }
+      },
+      {
+        "id": "Q4",
+        "type": "jwsim/breaker",
+        "params": {
+          "poles": "2P",
+          "In": "6",
+          "curve": "C"
+        },
+        "x": 740,
+        "y": 360
+      },
+      {
+        "id": "F1",
+        "type": "jwsim/overload-relay",
+        "x": 1160,
+        "y": 2160,
+        "mount": "KM1"
+      },
+      {
+        "id": "M1",
+        "type": "jwsim/motor-3ph",
+        "x": 1120,
+        "y": 2580,
+        "params": {
+          "accelMs": 400,
+          "stopMs": 80
+        }
+      },
+      {
+        "id": "CAB1",
+        "type": "jwsim/lift",
+        "x": 2800,
+        "y": 0,
+        "params": {
+          "motor": "M1.speed",
+          "pisos": 3,
+          "entrePisos": 3,
+          "velocidad": 0.3,
+          "altura0": 0
+        }
+      },
+      {
+        "id": "XE1",
+        "type": "jwsim/earth-bar",
+        "x": 1100,
+        "y": 2960
+      },
+      {
+        "id": "X1",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "gris",
+          "seccion": "2.5"
+        },
+        "x": 0,
+        "y": 3360
+      },
+      {
+        "id": "X2",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "gris",
+          "seccion": "2.5"
+        },
+        "x": 240,
+        "y": 3360
+      },
+      {
+        "id": "X3",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "azul",
+          "seccion": "2.5"
+        },
+        "x": 480,
+        "y": 3360
+      }
+    ],
+    "wiring": [
+      {
+        "from": "X1.1B",
+        "to": "plc.24VDC",
+        "color": "azul"
+      },
+      {
+        "from": "X3.1B",
+        "to": "plc.M0",
+        "color": "azul"
+      },
+      {
+        "from": "X3.2A",
+        "to": "plc.M1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2A",
+        "to": "SQ0.13",
+        "color": "azul"
+      },
+      {
+        "from": "SQ0.14",
+        "to": "plc.I0_0",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2B",
+        "to": "SB0.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "SB0.14",
+        "to": "plc.I0_3",
+        "color": "azul"
+      },
+      {
+        "from": "X1.3A",
+        "to": "SQ1.13",
+        "color": "azul"
+      },
+      {
+        "from": "SQ1.14",
+        "to": "plc.I0_1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.3B",
+        "to": "SB1.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "SB1.14",
+        "to": "plc.I0_4",
+        "color": "azul"
+      },
+      {
+        "from": "X1.4A",
+        "to": "SQ2.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "SQ2.14",
+        "to": "plc.I0_2",
+        "color": "azul"
+      },
+      {
+        "from": "X2.1B",
+        "to": "SB2.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "SB2.14",
+        "to": "plc.I0_5",
+        "color": "azul"
+      },
+      {
+        "from": "X2.2A",
+        "to": "SP0.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "SP0.14",
+        "to": "SP1.13",
+        "color": "azul"
+      },
+      {
+        "from": "SP1.14",
+        "to": "SP2.13",
+        "color": "azul"
+      },
+      {
+        "from": "SP2.14",
+        "to": "plc.I0_6",
+        "color": "azul"
+      },
+      {
+        "from": "X2.2B",
+        "to": "F1.95",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "F1.96",
+        "to": "BW.21",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "BW.22",
+        "to": "plc.I0_7",
+        "color": "azul"
+      },
+      {
+        "from": "Q4.2",
+        "to": "ES.11",
+        "ref": true,
+        "color": "rojo"
+      },
+      {
+        "from": "ES.12",
+        "to": "plc.Q0_0.1",
+        "color": "rojo"
+      },
+      {
+        "from": "ES.12",
+        "to": "plc.Q0_1.1",
+        "color": "rojo"
+      },
+      {
+        "from": "X2.3A",
+        "to": "plc.Q0_2.1",
+        "color": "azul"
+      },
+      {
+        "from": "X2.3B",
+        "to": "plc.Q0_3.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_0.2",
+        "to": "SQS.21",
+        "color": "rojo"
+      },
+      {
+        "from": "SQS.22",
+        "to": "KM2.21",
+        "color": "rojo"
+      },
+      {
+        "from": "KM2.22",
+        "to": "KM1.A1",
+        "color": "rojo"
+      },
+      {
+        "from": "KM1.A2",
+        "to": "Q4.4",
+        "ref": true,
+        "color": "rojo"
+      },
+      {
+        "from": "plc.Q0_1.2",
+        "to": "SQI.21",
+        "color": "rojo"
+      },
+      {
+        "from": "SQI.22",
+        "to": "KM1.21",
+        "color": "rojo"
+      },
+      {
+        "from": "KM1.22",
+        "to": "KM2.A1",
+        "color": "rojo"
+      },
+      {
+        "from": "KM2.A2",
+        "to": "Q4.4",
+        "ref": true,
+        "color": "rojo"
+      },
+      {
+        "from": "plc.Q0_2.2",
+        "to": "H1.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H1.X2",
+        "to": "X3.2B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_3.2",
+        "to": "H2.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H2.X2",
+        "to": "X3.3A",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "KM2.2",
+        "to": "KM1.6",
+        "color": "negro"
+      },
+      {
+        "from": "KM2.4",
+        "to": "KM1.4",
+        "color": "negro"
+      },
+      {
+        "from": "KM2.6",
+        "to": "KM1.2",
+        "color": "negro"
+      },
+      {
+        "from": "F1.2",
+        "to": "M1.U1",
+        "color": "azul"
+      },
+      {
+        "from": "F1.4",
+        "to": "M1.V1",
+        "color": "azul"
+      },
+      {
+        "from": "F1.6",
+        "to": "M1.W1",
+        "color": "azul"
+      },
+      {
+        "from": "R.L1",
+        "to": "Q1.1",
+        "color": "negro"
+      },
+      {
+        "from": "R.L2",
+        "to": "Q1.3",
+        "color": "negro"
+      },
+      {
+        "from": "R.L3",
+        "to": "Q1.5",
+        "color": "negro"
+      },
+      {
+        "from": "Q1.2",
+        "to": "KM1.1",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q1.4",
+        "to": "KM1.3",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q1.6",
+        "to": "KM1.5",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q1.2",
+        "to": "KM2.1",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q1.4",
+        "to": "KM2.3",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q1.6",
+        "to": "KM2.5",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "R.L1",
+        "to": "Q2.1",
+        "color": "negro"
+      },
+      {
+        "from": "R.L2",
+        "to": "Q2.3",
+        "color": "negro"
+      },
+      {
+        "from": "Q2.2",
+        "to": "Q3.1",
+        "color": "negro"
+      },
+      {
+        "from": "Q2.4",
+        "to": "Q3.3",
+        "color": "negro"
+      },
+      {
+        "from": "Q3.2",
+        "to": "PS1.L",
+        "color": "rojo"
+      },
+      {
+        "from": "Q3.4",
+        "to": "PS1.N",
+        "color": "rojo"
+      },
+      {
+        "from": "Q2.2",
+        "to": "Q4.1",
+        "color": "negro"
+      },
+      {
+        "from": "Q2.4",
+        "to": "Q4.3",
+        "color": "negro"
+      },
+      {
+        "from": "PS1.PE",
+        "to": "XE1.PE1",
+        "color": "verde-amarillo",
+        "ref": true
+      },
+      {
+        "from": "M1.PE",
+        "to": "XE1.PE2",
+        "color": "verde-amarillo"
+      },
+      {
+        "from": "PS1.+V1",
+        "to": "X1.1A",
+        "color": "azul"
+      },
+      {
+        "from": "X1.4B",
+        "to": "X2.1A",
+        "color": "azul"
+      },
+      {
+        "from": "PS1.-V1",
+        "to": "X3.1A",
+        "color": "azul"
+      }
+    ]
+  },
+  "diagnostico": {
+    "ordenes": [
+      {
+        "id": "sq1-cable",
+        "titulo": "La cabina no para en el piso 1",
+        "sintoma": "Llamo la cabina al piso 1 y se pasa de largo.",
+        "falla": {
+          "kind": "open",
+          "wire": "SQ1.14 plc.I0_1"
+        },
+        "causa": "Cable cortado entre SQ1.14 y la entrada I0.1 del PLC: el final del piso 1 cierra, pero la señal no llega."
+      },
+      {
+        "id": "sb2-pulsador",
+        "titulo": "No se puede llamar desde el piso 2",
+        "sintoma": "En el piso 2 aprieto el botón de llamada y no pasa nada; desde los otros pisos sí funciona.",
+        "falla": {
+          "kind": "stuck",
+          "device": "SB2",
+          "value": false
+        },
+        "causa": "Pulsador SB2 dañado: su contacto NA no cierra al pulsarlo."
+      },
+      {
+        "id": "sp1-sensor",
+        "titulo": "El montacargas no arranca",
+        "sintoma": "Todas las puertas están cerradas, pero el montacargas no se mueve cuando lo llamo.",
+        "falla": {
+          "kind": "stuck",
+          "device": "SP1",
+          "value": false
+        },
+        "causa": "Final de puerta SP1 dañado: no detecta la puerta del piso 1 cerrada y abre la cadena de seguridad de puertas (I0.6)."
+      },
+      {
+        "id": "km1-bobina",
+        "titulo": "La cabina no sube",
+        "sintoma": "La cabina baja bien, pero cuando la llamo a un piso de arriba no se mueve.",
+        "falla": {
+          "kind": "burnt",
+          "device": "KM1"
+        },
+        "causa": "Bobina de KM1 (subir) quemada: le llegan los 220 VAC pero no atrae."
+      },
+      {
+        "id": "km2-soldado",
+        "titulo": "La cabina no se detiene al bajar",
+        "sintoma": "Al bajar, la cabina no para en el piso y sigue bajando aunque nadie la llame.",
+        "falla": {
+          "kind": "welded",
+          "device": "KM2"
+        },
+        "causa": "Contactos de KM2 (bajar) soldados: el motor sigue alimentado aunque la bobina ya no tenga tensión."
+      },
+      {
+        "id": "h1-cable",
+        "titulo": "La baliza amarilla no prende",
+        "sintoma": "La cabina se mueve bien, pero la baliza amarilla de movimiento no se enciende.",
+        "falla": {
+          "kind": "open",
+          "wire": "plc.Q0_2.2 H1.X1"
+        },
+        "causa": "Cable cortado entre la salida Q0.2 y la baliza H1."
+      }
+    ]
+  }
+}

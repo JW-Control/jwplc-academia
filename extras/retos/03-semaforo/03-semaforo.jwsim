@@ -1,0 +1,269 @@
+{
+  "$schema": "https://jw-control.github.io/jwplc-sim/schema/jwsim-1.json",
+  "format": "jwsim",
+  "version": 1,
+  "name": "Semáforo",
+  "board": {
+    "id": "jwplcbasic",
+    "package": {
+      "minRef": "v2.1.0-alpha.13"
+    }
+  },
+  "program": {
+    "kind": "arduino",
+    "sketch": "./sketch/semaforo/semaforo.ino"
+  },
+  "exercise": {
+    "level": 1,
+    "statement": "./ENUNCIADO.md",
+    "rubric": "./rubrica.json",
+    "solution": "./solucion/semaforo",
+    "brief": {
+      "goal": "Un semáforo que repite verde 4 s, ámbar 1 s y rojo 4 s mientras está en marcha.",
+      "steps": [
+        "Arranca el ciclo con S1, empezando en verde.",
+        "Cambia de luz con temporizadores sin bloquear el programa (millis()).",
+        "Nunca dos luces a la vez.",
+        "S0 apaga todo; marcha vuelve a empezar en verde."
+      ],
+      "teaches": "Tiempos con millis() sin bloquear el programa.",
+      "uses": [
+        "I0_0 · S1, pulsador NA: Marcha",
+        "I0_1 · S0, pulsador NC: Parada (1 = sin pulsar)",
+        "Q0_0 · H1, piloto rojo: Luz roja",
+        "Q0_1 · H2, piloto amarillo: Luz ámbar",
+        "Q0_2 · H3, piloto verde: Luz verde"
+      ]
+    }
+  },
+  "simulation": {
+    "seed": 1,
+    "realtimeFactor": 1
+  },
+  "scene": {
+    "devices": [
+      {
+        "id": "plc",
+        "type": "jwsim/jwplc-basic",
+        "x": 200,
+        "y": 360
+      },
+      {
+        "id": "PS1",
+        "type": "jwsim/power-24vdc",
+        "params": {
+          "model": "MDR-20"
+        },
+        "x": 0,
+        "y": 360
+      },
+      {
+        "id": "S1",
+        "type": "jwsim/pushbutton-no",
+        "params": {
+          "label": "Marcha",
+          "color": "verde"
+        },
+        "x": 300,
+        "y": 0
+      },
+      {
+        "id": "S0",
+        "type": "jwsim/pushbutton-nc",
+        "params": {
+          "label": "Parada",
+          "color": "rojo"
+        },
+        "x": 500,
+        "y": 0
+      },
+      {
+        "id": "H1",
+        "type": "jwsim/lamp",
+        "params": {
+          "color": "rojo",
+          "label": "Rojo"
+        },
+        "x": 200,
+        "y": 1060
+      },
+      {
+        "id": "H2",
+        "type": "jwsim/lamp",
+        "params": {
+          "color": "amarillo",
+          "label": "Ámbar"
+        },
+        "x": 400,
+        "y": 1060
+      },
+      {
+        "id": "H3",
+        "type": "jwsim/lamp",
+        "params": {
+          "color": "verde",
+          "label": "Verde"
+        },
+        "x": 600,
+        "y": 1060
+      },
+      {
+        "id": "X1",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "gris",
+          "seccion": "2.5"
+        },
+        "x": 0,
+        "y": 1460
+      },
+      {
+        "id": "X2",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "azul",
+          "seccion": "2.5"
+        },
+        "x": 240,
+        "y": 1460
+      },
+      {
+        "id": "L1",
+        "type": "jwsim/power-230vac",
+        "params": {},
+        "x": -480,
+        "y": 360
+      },
+      {
+        "id": "Q1",
+        "type": "jwsim/breaker",
+        "params": {
+          "poles": "2P",
+          "In": "6",
+          "curve": "C"
+        },
+        "x": -260,
+        "y": 360
+      }
+    ],
+    "wiring": [
+      {
+        "from": "X1.1B",
+        "to": "plc.24VDC",
+        "color": "azul"
+      },
+      {
+        "from": "X2.1B",
+        "to": "plc.M0",
+        "color": "azul"
+      },
+      {
+        "from": "X2.2A",
+        "to": "plc.M1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2A",
+        "to": "S1.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "S1.14",
+        "to": "plc.I0_0",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2B",
+        "to": "S0.11",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "S0.12",
+        "to": "plc.I0_1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.3A",
+        "to": "plc.Q0_0.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_0.2",
+        "to": "H1.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H1.X2",
+        "to": "X2.2B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "X1.3B",
+        "to": "plc.Q0_1.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_1.2",
+        "to": "H2.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H2.X2",
+        "to": "X2.3A",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "X1.4A",
+        "to": "plc.Q0_2.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_2.2",
+        "to": "H3.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H3.X2",
+        "to": "X2.3B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "PS1.+V1",
+        "to": "X1.1A",
+        "color": "azul"
+      },
+      {
+        "from": "PS1.-V1",
+        "to": "X2.1A",
+        "color": "azul"
+      },
+      {
+        "from": "L1.L",
+        "to": "Q1.1",
+        "color": "negro"
+      },
+      {
+        "from": "L1.N",
+        "to": "Q1.3",
+        "color": "celeste"
+      },
+      {
+        "from": "Q1.2",
+        "to": "PS1.L",
+        "color": "rojo"
+      },
+      {
+        "from": "Q1.4",
+        "to": "PS1.N",
+        "color": "celeste"
+      }
+    ]
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "$schema": "https://jw-control.github.io/jwplc-sim/schema/jwsim-1.json",
+  "format": "jwsim",
+  "version": 1,
+  "name": "Marcha y parada con enclavamiento",
+  "board": {
+    "id": "jwplcbasic",
+    "package": {
+      "minRef": "v2.1.0-alpha.13"
+    }
+  },
+  "program": {
+    "kind": "arduino",
+    "sketch": "./sketch/marcha_parada/marcha_parada.ino"
+  },
+  "exercise": {
+    "level": 1,
+    "statement": "./ENUNCIADO.md",
+    "rubric": "./rubrica.json",
+    "solution": "./solucion/marcha_parada",
+    "brief": {
+      "goal": "Un motor que arranca con S1, sigue en marcha al soltarlo y se detiene con S0.",
+      "steps": [
+        "Lee las entradas S1 (marcha) y S0 (parada, NC).",
+        "Enclava KM1 al pulsar S1 (autorretención).",
+        "Abre KM1 con S0; si se pulsan los dos, gana la parada.",
+        "Enciende H1 mientras el motor gira.",
+        "Ejecuta y pruébalo con los pulsadores de la escena."
+      ],
+      "teaches": "Autorretención, prioridad de la parada y por qué la parada es NC (falla segura).",
+      "uses": [
+        "I0_0 · S1, pulsador NA verde: Marcha",
+        "I0_1 · S0, pulsador NC rojo: Parada (1 = sin pulsar)",
+        "Q0_0 · KM1, contactor: Motor M1 (230 VAC)",
+        "Q0_1 · H1, piloto verde: Motor en marcha"
+      ]
+    }
+  },
+  "simulation": {
+    "seed": 1,
+    "realtimeFactor": 1
+  },
+  "scene": {
+    "devices": [
+      {
+        "id": "plc",
+        "type": "jwsim/jwplc-basic",
+        "x": 640,
+        "y": 480
+      },
+      {
+        "id": "PS1",
+        "type": "jwsim/power-24vdc",
+        "params": {
+          "model": "MDR-20"
+        },
+        "x": 440,
+        "y": 0
+      },
+      {
+        "id": "S1",
+        "type": "jwsim/pushbutton-no",
+        "params": {
+          "label": "Marcha",
+          "color": "verde"
+        },
+        "x": 740,
+        "y": 120
+      },
+      {
+        "id": "S0",
+        "type": "jwsim/pushbutton-nc",
+        "params": {
+          "label": "Parada",
+          "color": "rojo"
+        },
+        "x": 940,
+        "y": 120
+      },
+      {
+        "id": "KM1",
+        "type": "jwsim/contactor",
+        "x": 640,
+        "y": 1180
+      },
+      {
+        "id": "H1",
+        "type": "jwsim/lamp",
+        "params": {
+          "color": "verde",
+          "label": "Marcha"
+        },
+        "x": 920,
+        "y": 1180
+      },
+      {
+        "id": "L1",
+        "type": "jwsim/power-230vac",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "Q1",
+        "type": "jwsim/breaker",
+        "params": {
+          "poles": "2P",
+          "In": "6",
+          "curve": "C"
+        },
+        "x": 220,
+        "y": 0
+      },
+      {
+        "id": "M1",
+        "type": "jwsim/motor",
+        "x": 660,
+        "y": 1660
+      },
+      {
+        "id": "X1",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "gris",
+          "seccion": "2.5"
+        },
+        "x": 0,
+        "y": 2060
+      },
+      {
+        "id": "X2",
+        "type": "jwsim/feedthrough",
+        "params": {
+          "puente": "1-2-3-4",
+          "color": "azul",
+          "seccion": "2.5"
+        },
+        "x": 240,
+        "y": 2060
+      }
+    ],
+    "wiring": [
+      {
+        "from": "X1.1B",
+        "to": "plc.24VDC",
+        "color": "azul"
+      },
+      {
+        "from": "X2.1B",
+        "to": "plc.M0",
+        "color": "azul"
+      },
+      {
+        "from": "X2.2A",
+        "to": "plc.M1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2A",
+        "to": "S1.13",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "S1.14",
+        "to": "plc.I0_0",
+        "color": "azul"
+      },
+      {
+        "from": "X1.2B",
+        "to": "S0.11",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "S0.12",
+        "to": "plc.I0_1",
+        "color": "azul"
+      },
+      {
+        "from": "X1.3A",
+        "to": "plc.Q0_0.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_0.2",
+        "to": "KM1.A1",
+        "color": "azul"
+      },
+      {
+        "from": "KM1.A2",
+        "to": "X2.2B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "X1.3B",
+        "to": "plc.Q0_1.1",
+        "color": "azul"
+      },
+      {
+        "from": "plc.Q0_1.2",
+        "to": "H1.X1",
+        "color": "azul"
+      },
+      {
+        "from": "H1.X2",
+        "to": "X2.3A",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "L1.L",
+        "to": "KM1.1",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "KM1.2",
+        "to": "M1.U1",
+        "color": "negro"
+      },
+      {
+        "from": "M1.U2",
+        "to": "L1.N",
+        "ref": true,
+        "color": "celeste"
+      },
+      {
+        "from": "L1.L",
+        "to": "Q1.1",
+        "color": "negro"
+      },
+      {
+        "from": "L1.N",
+        "to": "Q1.3",
+        "color": "celeste"
+      },
+      {
+        "from": "Q1.2",
+        "to": "PS1.L",
+        "color": "rojo"
+      },
+      {
+        "from": "Q1.4",
+        "to": "PS1.N",
+        "color": "celeste"
+      },
+      {
+        "from": "PS1.+V1",
+        "to": "X1.1A",
+        "color": "azul"
+      },
+      {
+        "from": "PS1.-V1",
+        "to": "X2.1A",
+        "color": "azul"
+      }
+    ]
+  }
+}

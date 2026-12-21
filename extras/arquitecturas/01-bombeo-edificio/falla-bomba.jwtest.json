@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../../schema/jwsim-test-1.json",
+  "$comment": "Falla: al arrancar llenan las dos (hidroneumático de 100 L); a los 40 s el variador de B1 se detiene con STOP de su teclado (no confirma la marcha); a los 3 s el PLC la bloquea (E1M) y arranca B2. Consumo a mano (RED1 «A mano»), sin el día de edificio.",
+  "sketch": "sketch/bombeo_edificio",
+  "scene": "01-bombeo-edificio.jwsim",
+  "until_ms": 60000,
+  "actions": [
+    {
+      "at_ms": 0,
+      "device": "RED1",
+      "action": "manual",
+      "value": 1
+    },
+    {
+      "at_ms": 0,
+      "device": "RED1",
+      "action": "consumo",
+      "value": 60
+    },
+    {
+      "at_ms": 1000,
+      "device": "S1",
+      "action": "position",
+      "value": 1
+    },
+    {
+      "at_ms": 40000,
+      "device": "VF1",
+      "action": "stop",
+      "value": true
+    },
+    {
+      "at_ms": 40100,
+      "device": "VF1",
+      "action": "stop",
+      "value": false
+    }
+  ],
+  "expect": {
+    "console": [
+      {
+        "match": "^ALARMA E1M",
+        "after_ms": 42000,
+        "before_ms": 46000
+      },
+      {
+        "match": "^Bomba líder: B2"
+      }
+    ],
+    "scene": {
+      "state": [
+        {
+          "at_ms": 38000,
+          "VF1.running": true,
+          "VF2.running": false
+        },
+        {
+          "at_ms": 55000,
+          "VF2.running": true
+        }
+      ],
+      "faults": []
+    }
+  }
+}

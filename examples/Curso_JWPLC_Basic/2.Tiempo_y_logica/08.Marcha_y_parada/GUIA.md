@@ -90,8 +90,8 @@ Por eso el programa no pregunta «¿apretaron la parada?», sino «¿la parada *
 
 <!-- programa -->
 
-> [!TIP] Pruébalo en JWPLC Sim
-> Si aún no tienes la placa, corre este programa en [JWPLC Sim](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 08.Marcha_y_parada**. Para practicar con un tablero real en pantalla, prueba el caso [Marcha y parada con enclavamiento](https://jw-control.com/casos/01-marcha-parada/).
+> [!TIP] Pruébalo en JWPLC IDE
+> Si aún no tienes la placa, corre este programa en [JWPLC IDE](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 08.Marcha_y_parada**. Para practicar con un tablero real en pantalla, prueba el caso [Marcha y parada con enclavamiento](https://jw-control.com/casos/01-marcha-parada/).
 
 ## Cómo funciona el programa
 

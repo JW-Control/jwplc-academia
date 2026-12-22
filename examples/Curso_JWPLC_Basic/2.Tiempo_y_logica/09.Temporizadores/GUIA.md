@@ -67,8 +67,8 @@ Como en la [lección 04](https://jw-control.com/wiki/curso-jwplc-basic/unidad-1/
 
 <!-- programa -->
 
-> [!TIP] Pruébalo en JWPLC Sim
-> Si aún no tienes la placa, corre este programa en [JWPLC Sim](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 09.Temporizadores**. Para practicar con un tablero real en pantalla, prueba el caso [Arranque estrella-triángulo](https://jw-control.com/casos/06-estrella-triangulo/).
+> [!TIP] Pruébalo en JWPLC IDE
+> Si aún no tienes la placa, corre este programa en [JWPLC IDE](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 09.Temporizadores**. Para practicar con un tablero real en pantalla, prueba el caso [Arranque estrella-triángulo](https://jw-control.com/casos/06-estrella-triangulo/).
 
 ## Cómo funciona el programa
 

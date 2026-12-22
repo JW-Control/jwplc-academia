@@ -97,8 +97,8 @@ El programa aplica cuatro reglas a las mismas dos entradas, cada una en un relé
 
 <!-- programa -->
 
-> [!TIP] Pruébalo en JWPLC Sim
-> Si aún no tienes la placa, corre este programa en [JWPLC Sim](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 1.Primeros_pasos / 04.Variables_y_decisiones**. Para practicar con un tablero real en pantalla, prueba el caso [Llenado de tanque por niveles](https://jw-control.com/casos/04-bomba-niveles/).
+> [!TIP] Pruébalo en JWPLC IDE
+> Si aún no tienes la placa, corre este programa en [JWPLC IDE](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 1.Primeros_pasos / 04.Variables_y_decisiones**. Para practicar con un tablero real en pantalla, prueba el caso [Llenado de tanque por niveles](https://jw-control.com/casos/04-bomba-niveles/).
 
 ## Cómo funciona el programa
 

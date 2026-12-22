@@ -31,7 +31,7 @@
   apretado (pista: el operador ! invierte un valor, lo verás en la lección 04).
 - Conecta un segundo pulsador a I0.1 y haz que mande el relé Q0.1.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

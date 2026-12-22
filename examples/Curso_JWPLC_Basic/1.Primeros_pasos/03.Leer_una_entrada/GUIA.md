@@ -95,8 +95,8 @@ Este programa copia la entrada `I0.0` en el relé `Q0.0` y avisa por el Monitor 
 
 <!-- programa -->
 
-> [!TIP] Pruébalo en JWPLC Sim
-> Si aún no tienes la placa, corre este programa en [JWPLC Sim](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 1.Primeros_pasos / 03.Leer_una_entrada**.
+> [!TIP] Pruébalo en JWPLC IDE
+> Si aún no tienes la placa, corre este programa en [JWPLC IDE](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 1.Primeros_pasos / 03.Leer_una_entrada**.
 
 ## Cómo funciona el programa
 

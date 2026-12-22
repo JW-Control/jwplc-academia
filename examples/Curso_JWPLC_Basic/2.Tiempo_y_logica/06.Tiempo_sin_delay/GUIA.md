@@ -52,8 +52,8 @@ El programa hace **dos tareas a la vez**: `Q0.0` parpadea cada medio segundo, y 
 
 <!-- programa -->
 
-> [!TIP] Pruébalo en JWPLC Sim
-> Si aún no tienes la placa, corre este programa en [JWPLC Sim](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 06.Tiempo_sin_delay**. Para practicar con un tablero real en pantalla, prueba el caso [Semáforo](https://jw-control.com/casos/03-semaforo/).
+> [!TIP] Pruébalo en JWPLC IDE
+> Si aún no tienes la placa, corre este programa en [JWPLC IDE](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 06.Tiempo_sin_delay**. Para practicar con un tablero real en pantalla, prueba el caso [Semáforo](https://jw-control.com/casos/03-semaforo/).
 
 ## Cómo funciona el programa
 

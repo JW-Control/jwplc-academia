@@ -23,7 +23,7 @@
 - Cambia el texto del saludo y vuelve a subir el programa.
 - Haz que el número suba cada medio segundo (500 milisegundos).
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

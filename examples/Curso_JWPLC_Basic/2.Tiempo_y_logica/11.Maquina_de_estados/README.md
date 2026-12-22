@@ -36,7 +36,7 @@
 - Que una entrada I0.1 ponga el semáforo en amarillo intermitente (modo
   noche, cada medio segundo) mientras esté activa.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

@@ -32,7 +32,7 @@
 - Haz que esté encendido 2 segundos y apagado medio segundo.
 - Agrega Q0_1 para que se encienda justo cuando Q0_0 se apaga.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

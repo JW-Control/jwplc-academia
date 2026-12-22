@@ -47,7 +47,7 @@ se suelte el pulsador de marcha.
 - Haz que con el térmico disparado no se pueda arrancar hasta que se
   apriete PARADA (un "reconocimiento" de la falla).
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

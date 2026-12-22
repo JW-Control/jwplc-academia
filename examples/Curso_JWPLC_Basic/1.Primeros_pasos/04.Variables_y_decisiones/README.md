@@ -31,7 +31,7 @@
 - Agrega un tercer pulsador en I0.2 y haz una prensa a TRES manos.
 - Q0.4: que se encienda con I0.0 apretado pero I0.1 suelto.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

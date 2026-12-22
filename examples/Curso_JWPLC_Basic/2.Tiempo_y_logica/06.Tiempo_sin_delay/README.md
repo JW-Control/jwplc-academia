@@ -34,7 +34,7 @@
 - Haz que Q0.2 parpadee a otro ritmo (cada 2 segundos) con su propia
   variable de tiempo: verás dos intermitencias independientes.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

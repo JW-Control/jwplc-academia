@@ -37,7 +37,7 @@
 - Agrega un tercer temporizador: una bocina en Q0.2 que suene si la
   presencia de I0.1 dura más de 30 segundos.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

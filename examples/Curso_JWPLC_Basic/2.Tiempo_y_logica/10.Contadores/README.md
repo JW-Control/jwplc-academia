@@ -35,7 +35,7 @@
 - Cuenta también las cajas llenas y muéstralas en el Monitor Serie, como
   «Cajas llenas: 2».
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

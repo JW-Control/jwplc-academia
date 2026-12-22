@@ -78,8 +78,8 @@ El diagrama y la tabla dicen lo mismo, y el programa va a ser casi una copia de 
 
 <!-- programa -->
 
-> [!TIP] Pruébalo en JWPLC Sim
-> Si aún no tienes la placa, corre este programa en [JWPLC Sim](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 11.Maquina_de_estados**. Para practicar con un tablero real en pantalla, prueba el caso [Portón automático](https://jw-control.com/casos/05-puerta/).
+> [!TIP] Pruébalo en JWPLC IDE
+> Si aún no tienes la placa, corre este programa en [JWPLC IDE](https://jw-control.com/herramientas/jwplc-sim/), el simulador gratuito del JWPLC Basic: menú **Ejemplos…**, grupo JWPLC_GlobalPeripherals, **Curso_JWPLC_Basic / 2.Tiempo_y_logica / 11.Maquina_de_estados**. Para practicar con un tablero real en pantalla, prueba el caso [Portón automático](https://jw-control.com/casos/05-puerta/).
 
 ## Cómo funciona el programa
 

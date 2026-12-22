@@ -29,7 +29,7 @@
   arranque, como «Pulsaciones: 3».
 - Haz que Q0.1 cambie al SOLTAR el pulsador, en lugar de al apretarlo.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

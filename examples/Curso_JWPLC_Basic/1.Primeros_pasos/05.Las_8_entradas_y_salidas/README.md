@@ -38,7 +38,7 @@
   con digitalWrite(Q0_X[7 - i], ...)).
 - Cuenta cuántas entradas están activas y muestra el total.
 
-## En JWPLC Sim
+## En JWPLC IDE
 
 <!-- La clase de la wiki está escrita para el equipo físico; en el Sim, su sección «Súbelo y pruébalo» se reemplaza por esta. -->
 

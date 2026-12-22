@@ -95,19 +95,32 @@
         "id": "B1",
         "type": "jwsim/limit-switch",
         "x": 800,
-        "y": 0
+        "y": 0,
+        "params": {
+          "source": "P1.posicion",
+          "min": 0.99,
+          "max": 1
+        }
       },
       {
         "id": "B2",
         "type": "jwsim/limit-switch",
         "x": 960,
-        "y": 0
+        "y": 0,
+        "params": {
+          "source": "P1.posicion",
+          "min": 0,
+          "max": 0.01
+        }
       },
       {
         "id": "B3",
         "type": "jwsim/sensor-photoelectric",
         "x": 1120,
-        "y": 140
+        "y": 140,
+        "params": {
+          "source": "P1.persona"
+        }
       },
       {
         "id": "KM1",
@@ -201,6 +214,18 @@
         },
         "x": -260,
         "y": 360
+      },
+      {
+        "id": "P1",
+        "type": "jwsim/door",
+        "params": {
+          "motor": "M1.speed",
+          "recorrido": 6,
+          "ancho": 3,
+          "posicion0": 0
+        },
+        "x": 1500,
+        "y": 0
       }
     ],
     "wiring": [

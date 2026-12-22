@@ -4,9 +4,12 @@
   "goals": [
     {
       "id": "vacio",
-      "description": "Tanque vacío: la bomba arranca y H1 avisa nivel bajo",
+      "description": "Tanque bajo: la bomba arranca y H1 avisa nivel bajo",
       "when": {
-        "B1.actuated": false,
+        "T1.nivelPct": [
+          0,
+          27
+        ],
         "KM1.closed": true,
         "H1.lit": true
       },
@@ -14,10 +17,12 @@
     },
     {
       "id": "sobre_b1",
-      "description": "Acciona B1 (el agua lo pasa): la bomba sigue llenando",
+      "description": "El agua pasa B1: la bomba sigue llenando",
       "when": {
-        "B1.actuated": true,
-        "B2.actuated": false,
+        "T1.nivelPct": [
+          32,
+          80
+        ],
         "KM1.closed": true,
         "H1.lit": false
       },
@@ -27,9 +32,12 @@
     },
     {
       "id": "lleno",
-      "description": "Acciona B2: la bomba para",
+      "description": "Llega a B2: la bomba para",
       "when": {
-        "B2.actuated": true,
+        "T1.nivelPct": [
+          84,
+          100
+        ],
         "KM1.closed": false
       },
       "after": "sobre_b1",
@@ -37,10 +45,12 @@
     },
     {
       "id": "bajando",
-      "description": "Suelta B2: entre B2 y B1 la bomba no arranca",
+      "description": "El tanque se vacía: entre B2 y B1 la bomba no arranca",
       "when": {
-        "B1.actuated": true,
-        "B2.actuated": false,
+        "T1.nivelPct": [
+          32,
+          80
+        ],
         "KM1.closed": false
       },
       "after": "lleno",
@@ -48,9 +58,12 @@
     },
     {
       "id": "rearranca",
-      "description": "Suelta B1: bajo B1 vuelve a llenar",
+      "description": "Baja de B1: vuelve a llenar",
       "when": {
-        "B1.actuated": false,
+        "T1.nivelPct": [
+          0,
+          28
+        ],
         "KM1.closed": true
       },
       "after": "bajando",
@@ -59,128 +72,80 @@
   ],
   "cases": [
     {
-      "name": "Llenado desde vacío",
-      "until_ms": 3500,
-      "actions": [
-        {
-          "at_ms": 1500,
-          "device": "B1",
-          "action": "actuate",
-          "value": true
-        },
-        {
-          "at_ms": 2500,
-          "device": "B2",
-          "action": "actuate",
-          "value": true
-        }
-      ],
+      "name": "Ciclo completo: llena, para, se vacía y vuelve a llenar",
+      "until_ms": 50000,
+      "actions": [],
       "checks": [
         {
-          "description": "Con el tanque vacío arranca la bomba (requisito)",
-          "points": 2,
+          "description": "Con el tanque bajo arranca la bomba (requisito)",
+          "points": 3,
           "prerequisite": true,
-          "at_ms": 1200,
-          "expect": {
+          "from_ms": 0,
+          "to_ms": 1500,
+          "eventually": {
             "KM1.closed": true
           }
         },
         {
-          "description": "Piloto de tanque bajo encendido",
-          "points": 1,
-          "at_ms": 1200,
-          "expect": {
+          "description": "Piloto de tanque bajo encendido bajo B1",
+          "points": 2,
+          "from_ms": 1500,
+          "to_ms": 4000,
+          "always": {
             "H1.lit": true
           }
         },
         {
-          "description": "Sigue llenando al pasar B1",
-          "points": 2,
-          "from_ms": 1600,
-          "to_ms": 2450,
+          "description": "Sigue llenando al pasar B1, hasta B2",
+          "points": 3,
+          "from_ms": 7000,
+          "to_ms": 16000,
           "always": {
             "KM1.closed": true
-          }
-        },
-        {
-          "description": "Para al llegar a B2",
-          "points": 2,
-          "at_ms": 2700,
-          "expect": {
-            "KM1.closed": false
           }
         },
         {
           "description": "Piloto apagado sobre B1",
-          "points": 1,
-          "at_ms": 2700,
-          "expect": {
+          "points": 2,
+          "from_ms": 7000,
+          "to_ms": 16000,
+          "always": {
             "H1.lit": false
           }
-        }
-      ]
-    },
-    {
-      "name": "Vaciado desde lleno",
-      "until_ms": 3500,
-      "actions": [
-        {
-          "at_ms": 0,
-          "device": "B1",
-          "action": "actuate",
-          "value": true
         },
         {
-          "at_ms": 0,
-          "device": "B2",
-          "action": "actuate",
-          "value": true
-        },
-        {
-          "at_ms": 1500,
-          "device": "B2",
-          "action": "actuate",
-          "value": false
-        },
-        {
-          "at_ms": 2500,
-          "device": "B1",
-          "action": "actuate",
-          "value": false
-        }
-      ],
-      "checks": [
-        {
-          "description": "Lleno: la bomba está parada",
-          "points": 1,
-          "at_ms": 1200,
-          "expect": {
+          "description": "Para al llegar a B2",
+          "points": 3,
+          "from_ms": 17000,
+          "to_ms": 21000,
+          "eventually": {
             "KM1.closed": false
           }
         },
         {
-          "description": "Entre B2 y B1 no arranca",
-          "points": 2,
-          "from_ms": 1500,
-          "to_ms": 2450,
+          "description": "No arranca mientras el agua baja entre B2 y B1",
+          "points": 4,
+          "from_ms": 21500,
+          "to_ms": 42500,
           "always": {
             "KM1.closed": false
           }
         },
         {
-          "description": "Bajo B1 arranca (requisito)",
+          "description": "Bajo B1 vuelve a llenar",
           "points": 2,
-          "prerequisite": true,
-          "at_ms": 2700,
-          "expect": {
+          "from_ms": 42500,
+          "to_ms": 49000,
+          "eventually": {
             "KM1.closed": true
           }
         },
         {
-          "description": "Piloto de tanque bajo",
+          "description": "Piloto de tanque bajo al volver a llenar",
           "points": 1,
-          "at_ms": 2700,
-          "expect": {
+          "from_ms": 42500,
+          "to_ms": 49000,
+          "eventually": {
             "H1.lit": true
           }
         }

@@ -1,6 +1,6 @@
 # Ejercicio 5 · Portón automático
 
-**Nivel 2.** Un portón con motor de 24 VDC que abre y cierra invirtiendo la polaridad (como el ejercicio 2), dos finales de carrera y una barrera fotoeléctrica de seguridad. Los finales y el obstáculo se accionan desde la escena.
+**Nivel 2.** Un portón con motor de 24 VDC que abre y cierra invirtiendo la polaridad (como el ejercicio 2), dos finales de carrera y una barrera fotoeléctrica de seguridad. El portón P1 se mueve con el motor y acciona solo sus finales de carrera; para simular un obstáculo pulsa «Persona en la puerta» en el portón y la barrera B3 lo detecta.
 
 ## Escena
 

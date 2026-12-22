@@ -1,6 +1,6 @@
 # Ejercicio 4 · Llenado de tanque por niveles
 
-**Nivel 2.** Una bomba llena un tanque entre dos niveles. Los interruptores de nivel se accionan a mano desde la escena (en la realidad son flotadores).
+**Nivel 2.** Una bomba llena un tanque entre dos niveles. Dos flotadores montados en el tanque, B1 (nivel bajo, 30 %) y B2 (nivel alto, 85 %), siguen el nivel del agua. El tanque se vacía solo por el consumo, así que el ciclo se repite.
 
 ## Escena
 
@@ -8,8 +8,8 @@ El tablero ya está cableado. Solo hay que programar el JWPLC Basic.
 
 | Señal | Equipo | Función |
 |---|---|---|
-| I0_0 | B1, interruptor de nivel bajo | Cerrado: hay agua a la altura de B1 |
-| I0_1 | B2, interruptor de nivel alto | Cerrado: tanque lleno |
+| I0_0 | B1, flotador de nivel bajo | Cerrado: hay agua a la altura de B1 |
+| I0_1 | B2, flotador de nivel alto | Cerrado: tanque lleno |
 | Q0_0 | KM1, contactor | Bomba M1 (230 VAC) |
 | Q0_1 | H1, piloto rojo | Tanque bajo |
 

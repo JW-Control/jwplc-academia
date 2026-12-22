@@ -14,7 +14,7 @@
     },
     {
       "id": "abierto",
-      "description": "Acciona B1 (abierto): el motor para y la baliza se apaga",
+      "description": "El portón llega a B1 (abierto): el motor para y la baliza se apaga",
       "when": {
         "B1.actuated": true,
         "KM1.closed": false,
@@ -37,7 +37,7 @@
     },
     {
       "id": "obstaculo",
-      "description": "Corta la fotocelda B3 mientras cierra: para y vuelve a abrir",
+      "description": "Pulsa «Persona en la puerta» mientras cierra: B3 corta, para y vuelve a abrir",
       "when": {
         "KM1.closed": true,
         "KM2.closed": false
@@ -50,38 +50,32 @@
   ],
   "cases": [
     {
-      "name": "Apertura",
-      "until_ms": 3500,
+      "name": "Abrir y cerrar",
+      "until_ms": 21000,
       "actions": [
         {
-          "at_ms": 0,
-          "device": "B2",
-          "action": "actuate",
-          "value": true
-        },
-        {
-          "at_ms": 1000,
+          "at_ms": 1500,
           "device": "S1",
           "action": "press",
           "value": true
         },
         {
-          "at_ms": 1100,
+          "at_ms": 1600,
           "device": "S1",
           "action": "press",
           "value": false
         },
         {
-          "at_ms": 1300,
-          "device": "B2",
-          "action": "actuate",
-          "value": false
+          "at_ms": 11500,
+          "device": "S2",
+          "action": "press",
+          "value": true
         },
         {
-          "at_ms": 2500,
-          "device": "B1",
-          "action": "actuate",
-          "value": true
+          "at_ms": 11600,
+          "device": "S2",
+          "action": "press",
+          "value": false
         }
       ],
       "checks": [
@@ -89,7 +83,7 @@
           "description": "Abrir cierra KM1 (requisito)",
           "points": 2,
           "prerequisite": true,
-          "at_ms": 1200,
+          "at_ms": 2500,
           "expect": {
             "KM1.closed": true,
             "KM2.closed": false
@@ -98,7 +92,7 @@
         {
           "description": "Baliza encendida mientras se mueve",
           "points": 1,
-          "at_ms": 2000,
+          "at_ms": 4000,
           "expect": {
             "H1.lit": true
           }
@@ -106,62 +100,25 @@
         {
           "description": "El final B1 detiene el motor",
           "points": 2,
-          "at_ms": 2600,
-          "expect": {
+          "from_ms": 7000,
+          "to_ms": 10500,
+          "eventually": {
+            "B1.actuated": true,
             "KM1.closed": false
           }
         },
         {
           "description": "Baliza apagada al detenerse",
           "points": 1,
-          "at_ms": 2700,
+          "at_ms": 11000,
           "expect": {
             "H1.lit": false
           }
-        }
-      ]
-    },
-    {
-      "name": "Cierre",
-      "until_ms": 3500,
-      "actions": [
-        {
-          "at_ms": 0,
-          "device": "B1",
-          "action": "actuate",
-          "value": true
         },
         {
-          "at_ms": 1000,
-          "device": "S2",
-          "action": "press",
-          "value": true
-        },
-        {
-          "at_ms": 1100,
-          "device": "S2",
-          "action": "press",
-          "value": false
-        },
-        {
-          "at_ms": 1300,
-          "device": "B1",
-          "action": "actuate",
-          "value": false
-        },
-        {
-          "at_ms": 2500,
-          "device": "B2",
-          "action": "actuate",
-          "value": true
-        }
-      ],
-      "checks": [
-        {
-          "description": "Cerrar cierra KM2 (requisito)",
+          "description": "Cerrar cierra KM2",
           "points": 2,
-          "prerequisite": true,
-          "at_ms": 1200,
+          "at_ms": 12500,
           "expect": {
             "KM2.closed": true,
             "KM1.closed": false
@@ -170,8 +127,10 @@
         {
           "description": "El final B2 detiene el motor",
           "points": 2,
-          "at_ms": 2600,
-          "expect": {
+          "from_ms": 17000,
+          "to_ms": 20500,
+          "eventually": {
+            "B2.actuated": true,
             "KM2.closed": false
           }
         }
@@ -179,42 +138,42 @@
     },
     {
       "name": "Obstáculo durante el cierre",
-      "until_ms": 3500,
+      "until_ms": 17000,
       "actions": [
         {
-          "at_ms": 0,
-          "device": "B1",
-          "action": "actuate",
+          "at_ms": 1500,
+          "device": "S1",
+          "action": "press",
           "value": true
         },
         {
-          "at_ms": 1000,
+          "at_ms": 1600,
+          "device": "S1",
+          "action": "press",
+          "value": false
+        },
+        {
+          "at_ms": 11000,
           "device": "S2",
           "action": "press",
           "value": true
         },
         {
-          "at_ms": 1100,
+          "at_ms": 11100,
           "device": "S2",
           "action": "press",
           "value": false
         },
         {
-          "at_ms": 1300,
-          "device": "B1",
-          "action": "actuate",
-          "value": false
-        },
-        {
-          "at_ms": 1800,
-          "device": "B3",
-          "action": "target",
+          "at_ms": 13500,
+          "device": "P1",
+          "action": "persona",
           "value": true
         },
         {
-          "at_ms": 2000,
-          "device": "B3",
-          "action": "target",
+          "at_ms": 14000,
+          "device": "P1",
+          "action": "persona",
           "value": false
         }
       ],
@@ -223,7 +182,7 @@
           "description": "Empieza a cerrar (requisito)",
           "points": 1,
           "prerequisite": true,
-          "at_ms": 1200,
+          "at_ms": 12000,
           "expect": {
             "KM2.closed": true
           }
@@ -231,16 +190,18 @@
         {
           "description": "El obstáculo detiene el cierre",
           "points": 2,
-          "at_ms": 1900,
-          "expect": {
+          "from_ms": 13500,
+          "to_ms": 13800,
+          "eventually": {
             "KM2.closed": false
           }
         },
         {
           "description": "Y vuelve a abrir",
           "points": 2,
-          "at_ms": 2100,
-          "expect": {
+          "from_ms": 13500,
+          "to_ms": 14500,
+          "eventually": {
             "KM1.closed": true
           }
         },
@@ -248,7 +209,7 @@
           "description": "KM1 y KM2 nunca cerrados a la vez",
           "points": 2,
           "from_ms": 0,
-          "to_ms": 3500,
+          "to_ms": 17000,
           "never": {
             "KM1.closed": true,
             "KM2.closed": true
@@ -258,47 +219,35 @@
           "description": "Sin cortocircuito en la fuente",
           "points": 1,
           "from_ms": 0,
-          "to_ms": 3500,
+          "to_ms": 17000,
           "no_faults": true
         }
       ]
     },
     {
       "name": "Parada",
-      "until_ms": 3000,
+      "until_ms": 6000,
       "actions": [
         {
-          "at_ms": 0,
-          "device": "B2",
-          "action": "actuate",
-          "value": true
-        },
-        {
-          "at_ms": 1000,
+          "at_ms": 1500,
           "device": "S1",
           "action": "press",
           "value": true
         },
         {
-          "at_ms": 1100,
+          "at_ms": 1600,
           "device": "S1",
           "action": "press",
           "value": false
         },
         {
-          "at_ms": 1300,
-          "device": "B2",
-          "action": "actuate",
-          "value": false
-        },
-        {
-          "at_ms": 1800,
+          "at_ms": 3500,
           "device": "S0",
           "action": "press",
           "value": true
         },
         {
-          "at_ms": 1900,
+          "at_ms": 3600,
           "device": "S0",
           "action": "press",
           "value": false
@@ -309,7 +258,7 @@
           "description": "Abre (requisito)",
           "points": 1,
           "prerequisite": true,
-          "at_ms": 1200,
+          "at_ms": 2500,
           "expect": {
             "KM1.closed": true
           }
@@ -317,20 +266,22 @@
         {
           "description": "Parada detiene el portón",
           "points": 2,
-          "at_ms": 2000,
+          "at_ms": 3800,
           "expect": {
             "KM1.closed": false,
             "KM2.closed": false
           }
         },
         {
-          "description": "Queda detenido",
+          "description": "Queda detenido a medio camino",
           "points": 1,
-          "from_ms": 2000,
-          "to_ms": 3000,
+          "from_ms": 3800,
+          "to_ms": 6000,
           "always": {
             "KM1.closed": false,
-            "KM2.closed": false
+            "KM2.closed": false,
+            "B1.actuated": false,
+            "B2.actuated": false
           }
         }
       ]

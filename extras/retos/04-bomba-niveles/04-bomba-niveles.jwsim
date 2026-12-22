@@ -28,8 +28,8 @@
       ],
       "teaches": "Histéresis entre dos sensores.",
       "uses": [
-        "I0_0 · B1, interruptor de nivel bajo: Cerrado: hay agua a la altura de B1",
-        "I0_1 · B2, interruptor de nivel alto: Cerrado: tanque lleno",
+        "I0_0 · B1, flotador de nivel bajo: Cerrado: hay agua a la altura de B1",
+        "I0_1 · B2, flotador de nivel alto: Cerrado: tanque lleno",
         "Q0_0 · KM1, contactor: Bomba M1 (230 VAC)",
         "Q0_1 · H1, piloto rojo: Tanque bajo"
       ]
@@ -58,15 +58,25 @@
       },
       {
         "id": "B1",
-        "type": "jwsim/limit-switch",
+        "type": "jwsim/float-switch",
         "x": 780,
-        "y": 120
+        "y": 120,
+        "params": {
+          "source": "T1.nivel",
+          "alto": 30,
+          "bajo": 28
+        }
       },
       {
         "id": "B2",
-        "type": "jwsim/limit-switch",
+        "type": "jwsim/float-switch",
         "x": 940,
-        "y": 120
+        "y": 120,
+        "params": {
+          "source": "T1.nivel",
+          "alto": 85,
+          "bajo": 83
+        }
       },
       {
         "id": "KM1",
@@ -128,6 +138,22 @@
         },
         "x": 240,
         "y": 2060
+      },
+      {
+        "id": "T1",
+        "type": "jwsim/tank",
+        "params": {
+          "forma": "cilindro vertical",
+          "volumen": 30,
+          "alto": 1,
+          "bomba": "M1.running",
+          "caudal": 120,
+          "consumo": 40,
+          "nivel0": 10,
+          "pasoMs": 100
+        },
+        "x": 1600,
+        "y": 0
       }
     ],
     "wiring": [
@@ -148,22 +174,22 @@
       },
       {
         "from": "X1.2A",
-        "to": "B1.13",
+        "to": "B1.BK",
         "color": "azul"
       },
       {
-        "from": "B1.14",
+        "from": "B1.BN",
         "to": "plc.I0_0",
         "color": "azul"
       },
       {
         "from": "X1.2B",
-        "to": "B2.13",
+        "to": "B2.BK",
         "ref": true,
         "color": "azul"
       },
       {
-        "from": "B2.14",
+        "from": "B2.BN",
         "to": "plc.I0_1",
         "color": "azul"
       },

@@ -173,13 +173,19 @@
         "id": "M1",
         "type": "jwsim/motor-3ph",
         "x": 1560,
-        "y": 1700
+        "y": 1700,
+        "params": {
+          "modelo": "WEG W22 1,5 kW (IE3)"
+        }
       },
       {
         "id": "M2",
         "type": "jwsim/motor-3ph",
         "x": 2240,
-        "y": 1700
+        "y": 1700,
+        "params": {
+          "modelo": "WEG W22 1,5 kW (IE3)"
+        }
       },
       {
         "id": "T1",

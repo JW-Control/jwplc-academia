@@ -101,6 +101,17 @@
         "y": 1060
       },
       {
+        "id": "F1",
+        "type": "jwsim/overload-relay",
+        "x": 200,
+        "y": 1400,
+        "mount": "KM1",
+        "params": {
+          "range": "5.5-8 A",
+          "ajuste": 6.3
+        }
+      },
+      {
         "id": "H1",
         "type": "jwsim/lamp",
         "params": {
@@ -112,12 +123,14 @@
       },
       {
         "id": "M1",
-        "type": "jwsim/motor",
+        "type": "jwsim/motor-3ph",
         "params": {
-          "rating": "24VDC"
+          "modelo": "WEG W22 1,5 kW (IE3)",
+          "bornera": "triangulo",
+          "stopMs": 800
         },
-        "x": 220,
-        "y": 1540
+        "x": 760,
+        "y": 1500
       },
       {
         "id": "X1",
@@ -153,10 +166,9 @@
         "y": 1940
       },
       {
-        "id": "L1",
-        "type": "jwsim/power-230vac",
-        "params": {},
-        "x": -480,
+        "id": "R",
+        "type": "jwsim/power-3ph",
+        "x": -520,
         "y": 360
       },
       {
@@ -167,8 +179,19 @@
           "In": "6",
           "curve": "C"
         },
-        "x": -260,
+        "x": -220,
         "y": 360
+      },
+      {
+        "id": "Q2",
+        "type": "jwsim/breaker",
+        "params": {
+          "poles": "3P",
+          "In": "10",
+          "curve": "C"
+        },
+        "x": 900,
+        "y": 0
       }
     ],
     "wiring": [
@@ -231,12 +254,6 @@
         "color": "azul"
       },
       {
-        "from": "KM1.A2",
-        "to": "X3.2B",
-        "ref": true,
-        "color": "azul"
-      },
-      {
         "from": "X1.4A",
         "to": "plc.Q0_1.1",
         "color": "azul"
@@ -244,12 +261,6 @@
       {
         "from": "plc.Q0_1.2",
         "to": "KM2.A1",
-        "color": "azul"
-      },
-      {
-        "from": "KM2.A2",
-        "to": "X3.3A",
-        "ref": true,
         "color": "azul"
       },
       {
@@ -269,50 +280,6 @@
         "color": "azul"
       },
       {
-        "from": "X2.2A",
-        "to": "KM1.1",
-        "ref": true,
-        "color": "azul"
-      },
-      {
-        "from": "KM1.2",
-        "to": "M1.U1",
-        "color": "azul"
-      },
-      {
-        "from": "X3.4A",
-        "to": "KM1.3",
-        "ref": true,
-        "color": "azul"
-      },
-      {
-        "from": "KM1.4",
-        "to": "M1.U2",
-        "color": "azul"
-      },
-      {
-        "from": "X2.2B",
-        "to": "KM2.1",
-        "ref": true,
-        "color": "azul"
-      },
-      {
-        "from": "KM2.2",
-        "to": "M1.U2",
-        "color": "azul"
-      },
-      {
-        "from": "X3.4B",
-        "to": "KM2.3",
-        "ref": true,
-        "color": "azul"
-      },
-      {
-        "from": "KM2.4",
-        "to": "M1.U1",
-        "color": "azul"
-      },
-      {
         "from": "PS1.+V1",
         "to": "X1.1A",
         "color": "azul"
@@ -328,16 +295,6 @@
         "color": "azul"
       },
       {
-        "from": "L1.L",
-        "to": "Q1.1",
-        "color": "negro"
-      },
-      {
-        "from": "L1.N",
-        "to": "Q1.3",
-        "color": "celeste"
-      },
-      {
         "from": "Q1.2",
         "to": "PS1.L",
         "color": "rojo"
@@ -346,6 +303,114 @@
         "from": "Q1.4",
         "to": "PS1.N",
         "color": "celeste"
+      },
+      {
+        "from": "KM1.A2",
+        "to": "F1.95",
+        "color": "azul"
+      },
+      {
+        "from": "KM2.A2",
+        "to": "F1.95",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "F1.96",
+        "to": "X3.2B",
+        "ref": true,
+        "color": "azul"
+      },
+      {
+        "from": "R.L1",
+        "to": "Q1.1",
+        "color": "negro"
+      },
+      {
+        "from": "R.L2",
+        "to": "Q1.3",
+        "color": "negro"
+      },
+      {
+        "from": "R.L1",
+        "to": "Q2.1",
+        "color": "negro"
+      },
+      {
+        "from": "R.L2",
+        "to": "Q2.3",
+        "color": "negro"
+      },
+      {
+        "from": "R.L3",
+        "to": "Q2.5",
+        "color": "negro"
+      },
+      {
+        "from": "Q2.2",
+        "to": "KM1.1",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q2.4",
+        "to": "KM1.3",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q2.6",
+        "to": "KM1.5",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q2.2",
+        "to": "KM2.1",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q2.4",
+        "to": "KM2.3",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "Q2.6",
+        "to": "KM2.5",
+        "ref": true,
+        "color": "negro"
+      },
+      {
+        "from": "KM2.2",
+        "to": "KM1.6",
+        "color": "negro"
+      },
+      {
+        "from": "KM2.4",
+        "to": "KM1.4",
+        "color": "negro"
+      },
+      {
+        "from": "KM2.6",
+        "to": "KM1.2",
+        "color": "negro"
+      },
+      {
+        "from": "F1.2",
+        "to": "M1.U1",
+        "color": "negro"
+      },
+      {
+        "from": "F1.4",
+        "to": "M1.V1",
+        "color": "negro"
+      },
+      {
+        "from": "F1.6",
+        "to": "M1.W1",
+        "color": "negro"
       }
     ]
   }

@@ -824,7 +824,7 @@
       "titulo": "Inversión de giro con enclavamiento",
       "nivel": 1,
       "ruta": "extras/retos/02-inversion-giro",
-      "introduccion": "Un motor de 24 VDC que gira en los dos sentidos: KM1 lo alimenta con una polaridad y KM2 con la invertida. Si los dos contactores cierran a la vez, la fuente queda en cortocircuito.",
+      "introduccion": "Un motor trifásico WEG W22 de 1,5 kW, en la red de 220 V / 60 Hz, que gira en los dos sentidos: KM1 lo conecta con la secuencia L1-L2-L3 y KM2 cruza L1 con L3, que es como se invierte el giro en campo. Si los dos contactores cierran a la vez, quedan dos fases en cortocircuito.",
       "objetivo": "Un motor que gira a la izquierda con S1 o a la derecha con S2, sin que KM1 y KM2 cierren juntos.",
       "ensena": "Enclavamiento entre contactores y paso obligado por parada.",
       "pasos": [
@@ -971,7 +971,7 @@
       "titulo": "Portón automático",
       "nivel": 2,
       "ruta": "extras/retos/05-puerta",
-      "introduccion": "Un portón con motor de 24 VDC que abre y cierra invirtiendo la polaridad (como el ejercicio 2), dos finales de carrera y una barrera fotoeléctrica de seguridad. Los finales y el obstáculo se accionan desde la escena.",
+      "introduccion": "Un portón con motor de 24 VDC que abre y cierra invirtiendo la polaridad (en el ejercicio 2 se invierte un motor trifásico), dos finales de carrera y una barrera fotoeléctrica de seguridad. Los finales y el obstáculo se accionan desde la escena.",
       "objetivo": "Un portón que abre y cierra hasta sus finales de carrera y vuelve a abrir si detecta un obstáculo.",
       "ensena": "Máquina de estados, finales de carrera y sensor de seguridad.",
       "pasos": [

@@ -1,6 +1,8 @@
 # Ejercicio 2 · Inversión de giro con enclavamiento
 
-**Nivel 1.** Un motor de 24 VDC que gira en los dos sentidos: KM1 lo alimenta con una polaridad y KM2 con la invertida. Si los dos contactores cierran a la vez, la fuente queda en cortocircuito.
+**Nivel 1.** Un motor trifásico WEG W22 de 1,5 kW, en la red de 220 V / 60 Hz, que gira en los dos sentidos: KM1 lo conecta con la secuencia L1-L2-L3 y KM2 cruza L1 con L3, que es como se invierte el giro en campo. Si los dos contactores cierran a la vez, quedan dos fases en cortocircuito.
+
+El circuito de potencia: Q2 (3P) alimenta a KM1 y KM2; las salidas de ambos llegan al térmico F1 (ajuste 6,3 A) y de ahí a U1 V1 W1. El 95-96 de F1 va en serie con las dos bobinas.
 
 ## Escena
 

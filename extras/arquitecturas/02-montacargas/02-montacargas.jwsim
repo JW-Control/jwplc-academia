@@ -276,7 +276,8 @@
         "y": 2580,
         "params": {
           "accelMs": 400,
-          "stopMs": 80
+          "stopMs": 80,
+          "modelo": "WEG W22 1,5 kW (IE3)"
         }
       },
       {

@@ -192,6 +192,19 @@
         },
         "x": 900,
         "y": 0
+      },
+      {
+        "id": "CAB1",
+        "type": "jwsim/lift",
+        "params": {
+          "motor": "M1.speed",
+          "pisos": 2,
+          "entrePisos": 2.5,
+          "velocidad": 0.3,
+          "altura0": 1.25
+        },
+        "x": 1020,
+        "y": 1500
       }
     ],
     "wiring": [

@@ -1,7 +1,6 @@
 # Ejercicio 1 · Marcha y parada con enclavamiento
 
-**Nivel 1.** El circuito básico de cualquier tablero: un motor que arranca
-con un pulsador y se detiene con otro.
+**Nivel 1.** El circuito básico de cualquier tablero: un compresor de aire que arranca con un pulsador y se detiene con otro.
 
 ## Escena
 
@@ -11,8 +10,8 @@ El tablero ya está cableado. Solo hay que programar el JWPLC Basic.
 |---|---|---|
 | I0_0 | S1, pulsador NA verde | Marcha |
 | I0_1 | S0, pulsador NC rojo | Parada (1 = sin pulsar) |
-| Q0_0 | KM1, contactor | Motor M1 (230 VAC) |
-| Q0_1 | H1, piloto verde | Motor en marcha |
+| Q0_0 | KM1, contactor | Compresor M1 (motor 230 VAC) |
+| Q0_1 | H1, piloto verde | Compresor en marcha |
 
 ## Qué debe hacer el programa
 

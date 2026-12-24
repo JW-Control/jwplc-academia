@@ -19,7 +19,7 @@
     "rubric": "./rubrica.json",
     "solution": "./solucion/marcha_parada",
     "brief": {
-      "goal": "Un motor que arranca con S1, sigue en marcha al soltarlo y se detiene con S0.",
+      "goal": "Un compresor de aire que arranca con S1, sigue en marcha al soltarlo y se detiene con S0.",
       "steps": [
         "Lee las entradas S1 (marcha) y S0 (parada, NC).",
         "Enclava KM1 al pulsar S1 (autorretención).",
@@ -31,8 +31,8 @@
       "uses": [
         "I0_0 · S1, pulsador NA verde: Marcha",
         "I0_1 · S0, pulsador NC rojo: Parada (1 = sin pulsar)",
-        "Q0_0 · KM1, contactor: Motor M1 (230 VAC)",
-        "Q0_1 · H1, piloto verde: Motor en marcha"
+        "Q0_0 · KM1, contactor: Compresor M1 (motor 230 VAC)",
+        "Q0_1 · H1, piloto verde: Compresor en marcha"
       ]
     }
   },
@@ -112,9 +112,14 @@
       },
       {
         "id": "M1",
-        "type": "jwsim/motor",
+        "type": "jwsim/compressor",
         "x": 660,
-        "y": 1660
+        "y": 1660,
+        "params": {
+          "supply": "230 VAC",
+          "start": 0,
+          "fillS": 40
+        }
       },
       {
         "id": "X1",
@@ -217,11 +222,11 @@
       },
       {
         "from": "KM1.2",
-        "to": "M1.U1",
+        "to": "M1.L",
         "color": "negro"
       },
       {
-        "from": "M1.U2",
+        "from": "M1.N",
         "to": "L1.N",
         "ref": true,
         "color": "celeste"

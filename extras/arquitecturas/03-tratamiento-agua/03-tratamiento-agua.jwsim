@@ -37,6 +37,7 @@
       {
         "id": "LSL",
         "type": "jwsim/float-switch",
+        "nombre": "Nivel bajo",
         "x": 860,
         "y": 60,
         "params": {
@@ -48,6 +49,7 @@
       {
         "id": "LSH",
         "type": "jwsim/float-switch",
+        "nombre": "Nivel alto",
         "x": 1060,
         "y": 60,
         "params": {
@@ -59,6 +61,7 @@
       {
         "id": "PDS",
         "type": "jwsim/pressure-switch",
+        "nombre": "Presión diferencial del filtro",
         "x": 1260,
         "y": 60,
         "params": {
@@ -70,6 +73,7 @@
       {
         "id": "S1",
         "type": "jwsim/selector-2",
+        "nombre": "Manual / Automático",
         "x": 1460,
         "y": 120,
         "params": {
@@ -79,6 +83,7 @@
       {
         "id": "AT1",
         "type": "jwsim/chlorine-rs485",
+        "nombre": "Cloro residual",
         "x": 1660,
         "y": 100,
         "params": {
@@ -147,30 +152,35 @@
       {
         "id": "KM1",
         "type": "jwsim/contactor",
+        "nombre": "Contactor de la bomba",
         "x": 860,
         "y": 1180
       },
       {
         "id": "M1",
         "type": "jwsim/motor",
+        "nombre": "Bomba de captación",
         "x": 880,
         "y": 1660
       },
       {
         "id": "Y1",
         "type": "jwsim/water-valve",
+        "nombre": "Válvula de servicio",
         "x": 1140,
         "y": 1180
       },
       {
         "id": "Y2",
         "type": "jwsim/water-valve",
+        "nombre": "Válvula de retrolavado",
         "x": 1300,
         "y": 1180
       },
       {
         "id": "CL1",
         "type": "jwsim/chlorinator",
+        "nombre": "Dosificadora de cloro",
         "x": 1460,
         "y": 1180,
         "params": {
@@ -180,6 +190,7 @@
       {
         "id": "F1",
         "type": "jwsim/sand-filter",
+        "nombre": "Filtro de arena",
         "x": 2500,
         "y": 0,
         "params": {
@@ -195,6 +206,7 @@
       {
         "id": "T2",
         "type": "jwsim/tank",
+        "nombre": "Reservorio",
         "x": 2500,
         "y": 460,
         "params": {
